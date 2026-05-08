@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolmist Group LLC | Government Contracting Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:        #003366;
+      --navy-dark:   #002244;
+      --navy-deep:   #00152e;
+      --crimson:     #CC0033;
+      --crimson-dark:#a30028;
+      --off-white:   #F4F7FA;
+      --text:        #1a2635;
+      --text-muted:  #5a7290;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: #fff;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    h1,h2,h3,h4,h5,h6 { font-family: 'Montserrat', sans-serif; }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.65s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.in-view { opacity:1; transform:translateY(0); }
+    .d1{transition-delay:0.07s}
+    .d2{transition-delay:0.14s}
+    .d3{transition-delay:0.21s}
+    .d4{transition-delay:0.28s}
+    .d5{transition-delay:0.35s}
+    .d6{transition-delay:0.42s}
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      background: #fff;
+      transition: box-shadow 0.3s ease;
+    }
+    .navbar.scrolled {
+      box-shadow: 0 2px 28px rgba(0,51,102,0.10), 0 1px 0 rgba(0,51,102,0.05);
+    }
+    .nav-inner {
+      max-width: 1200px; margin:0 auto; padding:0 2rem;
+      display:flex; align-items:center; justify-content:space-between;
+      height: 80px;
+    }
+    .nav-logo img { height:54px; width:auto; display:block; }
+
+    .nav-links { display:flex; align-items:center; gap:2.5rem; }
+
+    .nav-link {
+      font-family:'Montserrat',sans-serif; font-weight:600;
+      font-size:0.8rem; letter-spacing:0.05em; text-transform:uppercase;
+      color:var(--navy); text-decoration:none; position:relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content:''; position:absolute; bottom:-4px; left:0;
+      width:0; height:2px; background:var(--crimson);
+      transition: width 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .nav-link:hover { color:var(--crimson); }
+    .nav-link:hover::after { width:100%; }
+    .nav-link:focus-visible { outline:2px solid var(--crimson); outline-offset:4px; border-radius:1px; }
+
+    .nav-cta {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase;
+      color:#fff; background:var(--crimson); text-decoration:none;
+      padding:0.65rem 1.5rem; border:2px solid var(--crimson);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-cta:hover {
+      background:var(--crimson-dark); border-color:var(--crimson-dark);
+      transform:translateY(-1px);
+      box-shadow:0 4px 16px rgba(204,0,51,0.35);
+    }
+    .nav-cta:active { transform:translateY(0); box-shadow:none; }
+    .nav-cta:focus-visible { outline:2px solid var(--crimson); outline-offset:4px; }
+
+    .nav-hamburger {
+      display:none; background:none; border:none; cursor:pointer; padding:4px;
+    }
+    .mobile-nav {
+      display:none; background:#fff; border-top:1px solid #e4ecf4;
+      padding:1rem 2rem 1.5rem;
+    }
+    .mobile-nav.open { display:block; }
+    .mobile-nav a {
+      display:block; padding:0.7rem 0;
+      font-family:'Montserrat',sans-serif; font-weight:600;
+      font-size:0.875rem; letter-spacing:0.04em; text-transform:uppercase;
+      color:var(--navy); text-decoration:none;
+      border-bottom:1px solid #edf2f8;
+    }
+    .mobile-nav a.m-cta {
+      margin-top:1rem; display:inline-block;
+      background:var(--crimson); color:#fff; padding:0.7rem 1.5rem;
+      border:none;
+    }
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .nav-hamburger{display:block;}
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      padding:0.875rem 2rem;
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.8rem; letter-spacing:0.07em; text-transform:uppercase;
+      text-decoration:none; border:2px solid transparent; cursor:pointer;
+      transition: background 0.2s ease, transform 0.2s ease,
+                  box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn:focus-visible { outline:2px solid var(--crimson); outline-offset:4px; }
+    .btn:active { transform:translateY(0)!important; box-shadow:none!important; }
+
+    .btn-red { background:var(--crimson); color:#fff; border-color:var(--crimson); }
+    .btn-red:hover {
+      background:var(--crimson-dark); border-color:var(--crimson-dark);
+      transform:translateY(-2px); box-shadow:0 6px 22px rgba(204,0,51,0.4);
+    }
+    .btn-outline-white {
+      background:transparent; color:#fff; border-color:rgba(255,255,255,0.45);
+    }
+    .btn-outline-white:hover {
+      border-color:#fff; background:rgba(255,255,255,0.09);
+      transform:translateY(-2px);
+    }
+    .btn-navy { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .btn-navy:hover {
+      background:var(--navy-dark); border-color:var(--navy-dark);
+      transform:translateY(-2px); box-shadow:0 6px 22px rgba(0,51,102,0.35);
+    }
+
+    /* ── Section label ── */
+    .section-tag {
+      display:inline-flex; align-items:center; gap:0.65rem;
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--crimson); margin-bottom:1rem;
+    }
+    .section-tag::before {
+      content:''; display:block; width:2rem; height:2px;
+      background:var(--crimson); flex-shrink:0;
+    }
+    .section-tag.light { color:rgba(255,255,255,0.55); }
+    .section-tag.light::before { background:var(--crimson); }
+
+    .section-heading {
+      font-weight:800;
+      font-size:clamp(1.75rem,2.8vw,2.5rem);
+      line-height:1.15; letter-spacing:-0.025em;
+      color:var(--navy); margin-bottom:1.25rem;
+    }
+    .section-heading.light { color:#fff; }
+
+    .section-sub {
+      font-size:1.0625rem; line-height:1.8;
+      color:var(--text-muted); max-width:560px; margin-bottom:3rem;
+    }
+    .section-sub.light { color:rgba(255,255,255,0.65); }
+
+    /* ── Hero ── */
+    .hero {
+      background-color: var(--navy);
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Crect x='0' y='0' width='40' height='40'/%3E%3Crect x='40' y='40' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E");
+      min-height:100vh; display:flex; align-items:center;
+      position:relative; overflow:hidden; padding-top:80px;
+    }
+    .hero-deco {
+      position:absolute; right:-80px; top:50%; transform:translateY(-50%);
+      width:560px; height:560px; opacity:0.055; pointer-events:none;
+    }
+    .hero-inner {
+      max-width:1200px; margin:0 auto; padding:5rem 2rem;
+      width:100%; position:relative; z-index:1;
+    }
+    .hero-content { max-width:680px; }
+
+    .hero-eyebrow {
+      display:flex; align-items:center; gap:0.75rem;
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase;
+      color:rgba(255,255,255,0.55); margin-bottom:1.5rem;
+    }
+    .hero-eyebrow::before {
+      content:''; display:block; width:2.5rem; height:2px;
+      background:var(--crimson); flex-shrink:0;
+    }
+    .hero h1 {
+      font-weight:900;
+      font-size:clamp(2.25rem,4.5vw,4.25rem);
+      line-height:1.05; letter-spacing:-0.03em;
+      color:#fff; margin-bottom:1.75rem;
+    }
+    .hero h1 em { color:var(--crimson); font-style:normal; }
+    .hero-sub {
+      font-size:1.125rem; font-weight:300; line-height:1.8;
+      color:rgba(255,255,255,0.7); max-width:530px; margin-bottom:2.5rem;
+    }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+
+    /* ── Stats Bar ── */
+    .stats-bar { background:var(--navy-dark); border-top:3px solid var(--crimson); }
+    .stats-inner {
+      max-width:1200px; margin:0 auto; padding:2rem 2rem;
+      display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    }
+    .stat-item {
+      padding:1rem 1.5rem; text-align:center;
+      border-right:1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right:none; }
+    .stat-lbl {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase;
+      color:rgba(255,255,255,0.4); margin-bottom:0.3rem;
+    }
+    .stat-val {
+      font-family:'Montserrat',sans-serif; font-weight:800;
+      font-size:1rem; color:#fff; letter-spacing:0.01em;
+    }
+    @media(max-width:640px){
+      .stats-inner{grid-template-columns:repeat(2,1fr);}
+      .stat-item:nth-child(2){border-right:none;}
+      .stat-item:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,0.08);}
+    }
+
+    /* ── Shared section ── */
+    .section { padding:6rem 2rem; }
+    .section-inner { max-width:1200px; margin:0 auto; }
+
+    /* ── About ── */
+    .about-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:4rem; align-items:center;
+    }
+    .about-text p {
+      font-size:1rem; line-height:1.8; color:var(--text-muted); margin-bottom:1rem;
+    }
+    .about-panel {
+      background:var(--off-white); padding:2.5rem;
+      border-left:4px solid var(--crimson);
+    }
+    .about-panel h3 {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+      color:var(--navy); margin-bottom:1.25rem;
+    }
+    .about-panel ul { list-style:none; }
+    .about-panel ul li {
+      display:flex; align-items:flex-start; gap:0.75rem;
+      padding:0.6rem 0; border-bottom:1px solid #dde8f2;
+      font-size:0.9375rem; color:var(--text);
+    }
+    .about-panel ul li:last-child { border-bottom:none; }
+    .check-ico {
+      width:18px; height:18px; flex-shrink:0;
+      color:var(--crimson); margin-top:2px;
+    }
+    @media(max-width:768px){ .about-grid{grid-template-columns:1fr;gap:2.5rem;} }
+
+    /* ── Services ── */
+    .services-bg { background:var(--off-white); }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;
+    }
+    .service-card {
+      background:#fff; padding:2rem 1.75rem;
+      border-top:3px solid var(--navy);
+      box-shadow:0 2px 12px rgba(0,51,102,0.06);
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.3s cubic-bezier(0.22,1,0.36,1),
+                  border-top-color 0.3s ease;
+    }
+    .service-card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 14px 36px rgba(0,51,102,0.12),0 4px 12px rgba(0,51,102,0.06);
+      border-top-color:var(--crimson);
+    }
+    .svc-icon {
+      width:48px; height:48px; background:rgba(0,51,102,0.07);
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom:1.25rem;
+    }
+    .svc-icon svg { width:24px; height:24px; color:var(--navy); }
+    .service-card h3 {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:1rem; color:var(--navy); margin-bottom:0.75rem;
+    }
+    .service-card p { font-size:0.9rem; line-height:1.7; color:var(--text-muted); }
+    .naics-pill {
+      display:inline-block; margin-top:1.25rem;
+      font-family:'Montserrat',sans-serif; font-weight:600;
+      font-size:0.675rem; letter-spacing:0.08em; text-transform:uppercase;
+      color:rgba(0,51,102,0.5); background:rgba(0,51,102,0.06);
+      padding:0.25rem 0.6rem;
+    }
+    @media(max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:480px){ .services-grid{grid-template-columns:1fr;} }
+
+    /* ── Capabilities ── */
+    .capabilities-section { background:var(--navy); }
+    .cap-grid {
+      display:grid; grid-template-columns:1fr 1.4fr;
+      gap:4rem; align-items:start;
+    }
+    .cap-left p { color:rgba(255,255,255,0.65); line-height:1.75; margin-bottom:2rem; }
+    .cert-list { list-style:none; }
+    .cert-item {
+      display:flex; align-items:center; gap:0.75rem;
+      padding:0.85rem 1rem; margin-bottom:0.75rem;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.04);
+      font-family:'Montserrat',sans-serif; font-weight:600;
+      font-size:0.875rem; color:rgba(255,255,255,0.85);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .cert-item:hover { background:rgba(255,255,255,0.09); border-color:rgba(255,255,255,0.25); }
+    .cert-dot { width:8px; height:8px; background:var(--crimson); flex-shrink:0; }
+
+    .naics-lbl {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase;
+      color:rgba(255,255,255,0.4); margin-bottom:1.25rem;
+    }
+    .naics-tags { display:flex; flex-wrap:wrap; gap:0.75rem; }
+    .naics-tag {
+      padding:0.6rem 1.1rem;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.05);
+      font-size:0.875rem; color:rgba(255,255,255,0.78);
+      transition: background 0.2s ease, border-color 0.2s ease;
+      cursor:default;
+    }
+    .naics-tag:hover { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.3); }
+    .naics-tag strong {
+      display:block; font-family:'Montserrat',sans-serif;
+      font-weight:700; font-size:0.75rem;
+      color:rgba(255,255,255,0.45); margin-bottom:0.15rem;
+    }
+    @media(max-width:768px){ .cap-grid{grid-template-columns:1fr;gap:2.5rem;} }
+
+    /* ── Why Us ── */
+    .why-header { text-align:center; max-width:620px; margin:0 auto 0; }
+    .why-header .section-tag { justify-content:center; }
+    .why-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1.75rem; margin-top:3rem;
+    }
+    .why-item {
+      padding:2rem; border:1px solid #dde8f4; background:#fff;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.3s cubic-bezier(0.22,1,0.36,1),
+                  border-color 0.3s ease;
+    }
+    .why-item:hover {
+      transform:translateY(-4px);
+      box-shadow:0 10px 32px rgba(0,51,102,0.09);
+      border-color:rgba(0,51,102,0.2);
+    }
+    .why-num {
+      font-family:'Montserrat',sans-serif; font-weight:900;
+      font-size:2.75rem; line-height:1;
+      color:rgba(0,51,102,0.08); margin-bottom:0.75rem;
+    }
+    .why-item h3 {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.9375rem; color:var(--navy); margin-bottom:0.65rem;
+    }
+    .why-item p { font-size:0.875rem; line-height:1.7; color:var(--text-muted); }
+    @media(max-width:900px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:480px){ .why-grid{grid-template-columns:1fr;} }
+
+    /* ── Values ── */
+    .values-bg { background:var(--off-white); }
+    .values-header { text-align:center; max-width:560px; margin:0 auto 3rem; }
+    .values-header .section-tag { justify-content:center; }
+    .values-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+    }
+    .value-card {
+      background:#fff; padding:1.75rem;
+      border-left:3px solid var(--crimson);
+      box-shadow:0 2px 10px rgba(0,51,102,0.06);
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .value-card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 10px 28px rgba(0,51,102,0.1);
+    }
+    .value-card h3 {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.9375rem; color:var(--navy); margin-bottom:0.5rem;
+    }
+    .value-card p { font-size:0.875rem; line-height:1.7; color:var(--text-muted); }
+    @media(max-width:768px){ .values-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:480px){ .values-grid{grid-template-columns:1fr;} }
+
+    /* ── Contact ── */
+    .contact-section { background:var(--navy); }
+    .contact-inner {
+      max-width:1200px; margin:0 auto; padding:6rem 2rem;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:4.5rem; align-items:start;
+    }
+    .contact-text h2 {
+      font-weight:900;
+      font-size:clamp(1.75rem,3vw,2.75rem);
+      letter-spacing:-0.025em; color:#fff;
+      line-height:1.15; margin-bottom:1rem;
+    }
+    .contact-text p { color:rgba(255,255,255,0.65); line-height:1.75; margin-bottom:2rem; }
+    .contact-details { list-style:none; }
+    .contact-item {
+      display:flex; align-items:center; gap:0.75rem;
+      padding:0.75rem 0; border-bottom:1px solid rgba(255,255,255,0.08);
+      font-size:0.9375rem; color:rgba(255,255,255,0.72);
+    }
+    .contact-item:last-child { border-bottom:none; }
+    .contact-item svg { width:18px; height:18px; color:var(--crimson); flex-shrink:0; }
+    .contact-item a { color:rgba(255,255,255,0.72); text-decoration:none; transition:color 0.2s ease; }
+    .contact-item a:hover { color:#fff; }
+
+    .contact-form { display:flex; flex-direction:column; gap:1rem; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .form-grp { display:flex; flex-direction:column; gap:0.35rem; }
+    .form-lbl {
+      font-family:'Montserrat',sans-serif; font-weight:600;
+      font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase;
+      color:rgba(255,255,255,0.5);
+    }
+    .form-input, .form-textarea {
+      background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15);
+      color:#fff; padding:0.75rem 1rem;
+      font-family:'DM Sans',sans-serif; font-size:0.9375rem;
+      width:100%; outline:none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color:rgba(255,255,255,0.28); }
+    .form-input:focus, .form-textarea:focus {
+      border-color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.1);
+    }
+    .form-textarea { min-height:120px; resize:vertical; }
+    @media(max-width:768px){
+      .contact-inner{grid-template-columns:1fr;gap:2.5rem;}
+      .form-row{grid-template-columns:1fr;}
+    }
+
+    /* ── Footer ── */
+    .footer { background:var(--navy-deep); border-top:3px solid var(--crimson); }
+    .footer-inner {
+      max-width:1200px; margin:0 auto; padding:3rem 2rem 1.5rem;
+      display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem;
+    }
+    .footer-wordmark {
+      margin-bottom: 1.25rem;
+    }
+    .footer-wordmark-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: #fff;
+      display: block;
+      line-height: 1.1;
+    }
+    .footer-wordmark-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      display: block;
+      margin-top: 0.2rem;
+    }
+    .footer-brand p {
+      font-size:0.875rem; line-height:1.7;
+      color:rgba(255,255,255,0.45); max-width:280px; margin-bottom:1.5rem;
+    }
+    .reg-list { list-style:none; }
+    .reg-list li {
+      font-family:'Montserrat',sans-serif; font-size:0.65rem;
+      letter-spacing:0.06em; text-transform:uppercase;
+      color:rgba(255,255,255,0.3); padding:0.3rem 0;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+    .reg-list li:last-child { border-bottom:none; }
+    .reg-list li span { color:rgba(255,255,255,0.55); font-weight:700; }
+
+    .footer-col h4 {
+      font-family:'Montserrat',sans-serif; font-weight:700;
+      font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase;
+      color:rgba(255,255,255,0.4); margin-bottom:1.25rem;
+    }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:0.5rem; }
+    .footer-col ul li a {
+      font-size:0.875rem; color:rgba(255,255,255,0.5); text-decoration:none;
+      transition:color 0.2s ease;
+    }
+    .footer-col ul li a:hover { color:#fff; }
+
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,0.07);
+      padding:1.5rem 2rem;
+      max-width:1200px; margin:0 auto;
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:1rem;
+    }
+    .footer-bottom p { font-size:0.8rem; color:rgba(255,255,255,0.28); }
+    .footer-bottom a { font-size:0.8rem; color:rgba(255,255,255,0.3); text-decoration:none; transition:color 0.2s ease; }
+    .footer-bottom a:hover { color:rgba(255,255,255,0.65); }
+    .footer-links { display:flex; gap:1.5rem; }
+    @media(max-width:768px){
+      .footer-inner{grid-template-columns:1fr;gap:2rem;}
+      .footer-bottom{justify-content:center;text-align:center;}
+      .footer-links{justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     NAVIGATION
+════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Kolmist Group LLC – Home">
+      <img src="brand_assets/logo-2.png" alt="Kolmist Group LLC">
+    </a>
+
+    <div class="nav-links">
+      <a href="#about"        class="nav-link">About</a>
+      <a href="#services"     class="nav-link">Services</a>
+      <a href="#capabilities" class="nav-link">Capabilities</a>
+      <a href="#why-us"       class="nav-link">Why Kolmist</a>
+      <a href="#contact"      class="nav-cta">Contact Us</a>
+    </div>
+
+    <button class="nav-hamburger" id="menu-btn"
+            aria-label="Open navigation menu" aria-expanded="false">
+      <svg width="26" height="26" fill="none" stroke="#003366" stroke-width="2"
+           stroke-linecap="round" viewBox="0 0 24 24">
+        <line x1="3" y1="7"  x2="21" y2="7"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="17" x2="21" y2="17"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#why-us">Why Kolmist</a>
+    <a href="#contact" class="m-cta">Contact Us</a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section class="hero" id="home" aria-label="Hero">
+
+  <!-- Geometric decoration echoing logo triangles -->
+  <svg class="hero-deco" viewBox="0 0 400 400" fill="none"
+       xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="200,12 388,388 12,388"  stroke="white" stroke-width="1.5"  fill="none"/>
+    <polygon points="200,52 368,368 32,368"  stroke="white" stroke-width="1"    fill="none"/>
+    <polygon points="200,92 348,348 52,348"  stroke="white" stroke-width="0.75" fill="none"/>
+    <line x1="200" y1="12"  x2="200" y2="388" stroke="white" stroke-width="0.4"/>
+    <line x1="12"  y1="388" x2="388" y2="388" stroke="white" stroke-width="0.4"/>
+    <circle cx="200" cy="200" r="120" stroke="rgba(204,0,51,0.25)" stroke-width="0.75" fill="none"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+
+      <div class="hero-eyebrow reveal">
+        Government Contracting Solutions
+      </div>
+
+      <h1 class="reveal d1">
+        Delivering Excellence<br>
+        <em>in Federal Contracting</em>
+      </h1>
+
+      <p class="hero-sub reveal d2">
+        Kolmist Group LLC is a trusted partner for federal, state, and local government agencies —
+        delivering compliant, cost-effective solutions with integrity and precision.
+      </p>
+
+      <div class="hero-actions reveal d3">
+        <a href="#services" class="btn btn-red">
+          Our Services
+          <svg width="16" height="16" fill="none" stroke="currentColor"
+               stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-outline-white">Get In Touch</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     STATS / CREDENTIALS BAR
+════════════════════════════ -->
+<div class="stats-bar" role="region" aria-label="Key credentials">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-lbl">Registration</div>
+      <div class="stat-val">SAM.gov Active</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-lbl">Coverage</div>
+      <div class="stat-val">Federal, State &amp; Local</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-lbl">Classification</div>
+      <div class="stat-val">Small Business</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-lbl">Approach</div>
+      <div class="stat-val">Compliance-Driven</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     ABOUT
+════════════════════════════ -->
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-text">
+        <div class="section-tag reveal">About Kolmist Group</div>
+        <h2 class="section-heading reveal d1" id="about-heading">
+          Your Dedicated Partner<br>in Government Excellence
+        </h2>
+        <p class="reveal d2">
+          Kolmist Group LLC is a professional government contracting firm committed to providing
+          high-quality, compliant solutions to public sector clients at the federal, state, and
+          local levels. We operate with transparency, accountability, and a results-driven approach.
+        </p>
+        <p class="reveal d3">
+          Our team brings deep expertise in navigating the complexities of government procurement —
+          ensuring every engagement delivers measurable value, meets regulatory requirements, and
+          exceeds client expectations on time and within scope.
+        </p>
+        <div class="reveal d4" style="margin-top:2rem;">
+          <a href="#contact" class="btn btn-navy">Work With Us</a>
+        </div>
+      </div>
+
+      <div class="about-panel reveal d2">
+        <h3>Registrations &amp; Credentials</h3>
+        <ul>
+          <li>
+            <svg class="check-ico" fill="none" stroke="currentColor"
+                 stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            Registered &amp; Active in SAM.gov
+          </li>
+          <li>
+            <svg class="check-ico" fill="none" stroke="currentColor"
+                 stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            CAGE Code Assigned
+          </li>
+          <li>
+            <svg class="check-ico" fill="none" stroke="currentColor"
+                 stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            UEI Number Verified
+          </li>
+          <li>
+            <svg class="check-ico" fill="none" stroke="currentColor"
+                 stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            Small Business Designation
+          </li>
+          <li>
+            <svg class="check-ico" fill="none" stroke="currentColor"
+                 stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            Eligible for Set-Aside Contracts
+          </li>
+          <li>
+            <svg class="check-ico" fill="none" stroke="currentColor"
+                 stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            EEO / Non-Discrimination Compliant
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     SERVICES
+════════════════════════════ -->
+<section class="section services-bg" id="services" aria-labelledby="services-heading">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-heading" id="services-heading">
+        Comprehensive Government<br>Contracting Solutions
+      </h2>
+      <p class="section-sub">
+        We provide a broad range of professional services tailored to meet the rigorous demands
+        of public sector procurement at every level.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal d1">
+        <div class="svc-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2" stroke-linecap="round"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <h3>IT &amp; Technology Solutions</h3>
+        <p>Custom software development, systems integration, cybersecurity, cloud services, and IT infrastructure support for government agencies.</p>
+        <span class="naics-pill">NAICS 541511 · 541512 · 541519</span>
+      </div>
+
+      <div class="service-card reveal d2">
+        <div class="svc-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+        </div>
+        <h3>Program &amp; Project Management</h3>
+        <p>End-to-end program management, strategic planning, performance monitoring, and compliance reporting across federal and state initiatives.</p>
+        <span class="naics-pill">NAICS 541611 · 541612</span>
+      </div>
+
+      <div class="service-card reveal d3">
+        <div class="svc-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+        </div>
+        <h3>Administrative &amp; Operational Support</h3>
+        <p>Office administration, records management, logistics coordination, and operational support services to enhance government agency efficiency.</p>
+        <span class="naics-pill">NAICS 561110 · 561499</span>
+      </div>
+
+      <div class="service-card reveal d4">
+        <div class="svc-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <h3>Professional &amp; Technical Services</h3>
+        <p>Management consulting, training and development, technical writing, research analysis, and specialized advisory services for public programs.</p>
+        <span class="naics-pill">NAICS 541990 · 611430</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     CAPABILITIES
+════════════════════════════ -->
+<section class="section capabilities-section" id="capabilities"
+         aria-labelledby="cap-heading">
+  <div class="section-inner">
+    <div class="cap-grid">
+
+      <div class="cap-left reveal">
+        <div class="section-tag light">Core Capabilities</div>
+        <h2 class="section-heading light" id="cap-heading">
+          Certifications &amp;<br>Registrations
+        </h2>
+        <p>
+          Kolmist Group LLC maintains all required federal registrations and certifications,
+          ensuring full eligibility for government set-aside programs and competitive
+          procurement opportunities.
+        </p>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <span class="cert-dot"></span>SAM.gov — Active &amp; Registered
+          </li>
+          <li class="cert-item">
+            <span class="cert-dot"></span>Small Business (SB) Designated
+          </li>
+          <li class="cert-item">
+            <span class="cert-dot"></span>Eligible for 8(a) / WOSB / SDVOSB Set-Asides
+          </li>
+          <li class="cert-item">
+            <span class="cert-dot"></span>CAGE Code Assigned
+          </li>
+          <li class="cert-item">
+            <span class="cert-dot"></span>GSA Schedule Ready
+          </li>
+        </ul>
+      </div>
+
+      <div class="reveal d2">
+        <div class="naics-lbl">NAICS Codes We Operate Under</div>
+        <div class="naics-tags">
+          <div class="naics-tag"><strong>541511</strong>Custom Computer Programming</div>
+          <div class="naics-tag"><strong>541512</strong>Computer Systems Design</div>
+          <div class="naics-tag"><strong>541519</strong>Other IT Services</div>
+          <div class="naics-tag"><strong>541611</strong>Management Consulting</div>
+          <div class="naics-tag"><strong>541612</strong>HR Management Consulting</div>
+          <div class="naics-tag"><strong>561110</strong>Office Administrative Svcs</div>
+          <div class="naics-tag"><strong>561499</strong>Other Business Support</div>
+          <div class="naics-tag"><strong>541990</strong>Other Professional Services</div>
+          <div class="naics-tag"><strong>541330</strong>Engineering Services</div>
+          <div class="naics-tag"><strong>611430</strong>Professional Training</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     WHY KOLMIST
+════════════════════════════ -->
+<section class="section" id="why-us" aria-labelledby="why-heading">
+  <div class="section-inner">
+    <div class="why-header reveal">
+      <div class="section-tag">Our Advantage</div>
+      <h2 class="section-heading" id="why-heading">
+        Why Partner With Kolmist Group?
+      </h2>
+      <p class="section-sub" style="margin:0 auto 0;">
+        We combine regulatory expertise, operational agility, and an unwavering commitment
+        to excellence to deliver measurable outcomes on every contract.
+      </p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item reveal d1">
+        <div class="why-num">01</div>
+        <h3>Compliance-First Approach</h3>
+        <p>Every solution is built with FAR, DFARS, and agency-specific regulations in mind — ensuring zero compliance risk and full audit readiness.</p>
+      </div>
+      <div class="why-item reveal d2">
+        <div class="why-num">02</div>
+        <h3>Transparent &amp; Competitive Pricing</h3>
+        <p>Clear, itemized pricing structures with no hidden costs — fully aligned with government value-for-money and cost-realism principles.</p>
+      </div>
+      <div class="why-item reveal d3">
+        <div class="why-num">03</div>
+        <h3>Rapid Mobilization</h3>
+        <p>Streamlined onboarding enables swift deployment of qualified personnel and resources to meet urgent and time-sensitive agency needs.</p>
+      </div>
+      <div class="why-item reveal d4">
+        <div class="why-num">04</div>
+        <h3>Experienced, Qualified Personnel</h3>
+        <p>We field credentialed professionals with direct government contracting experience, security clearance eligibility, and domain expertise.</p>
+      </div>
+      <div class="why-item reveal d5">
+        <div class="why-num">05</div>
+        <h3>Quality Assurance Built In</h3>
+        <p>Robust QA processes, performance monitoring, and regular reporting ensure deliverables consistently meet or exceed contract requirements.</p>
+      </div>
+      <div class="why-item reveal d6">
+        <div class="why-num">06</div>
+        <h3>Long-Term Partnership Focus</h3>
+        <p>We invest in deep program understanding that compounds value over time, prioritizing enduring relationships with agency clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     CORE VALUES
+════════════════════════════ -->
+<section class="section values-bg" aria-labelledby="values-heading">
+  <div class="section-inner">
+    <div class="values-header reveal">
+      <div class="section-tag">Our Foundation</div>
+      <h2 class="section-heading" id="values-heading">
+        The Values That Drive Us
+      </h2>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card reveal d1">
+        <h3>Integrity</h3>
+        <p>We operate with unwavering honesty and ethical standards in every interaction, contract, and deliverable we produce.</p>
+      </div>
+      <div class="value-card reveal d2">
+        <h3>Excellence</h3>
+        <p>We hold ourselves to the highest performance standards and continuously invest in quality to exceed expectations at every stage.</p>
+      </div>
+      <div class="value-card reveal d3">
+        <h3>Accountability</h3>
+        <p>We take full ownership of our commitments, maintaining transparency and delivering on every promise made to our clients.</p>
+      </div>
+      <div class="value-card reveal d4">
+        <h3>Innovation</h3>
+        <p>We bring fresh thinking and modern approaches to government challenges, driving efficiency and delivering smarter outcomes.</p>
+      </div>
+      <div class="value-card reveal d5">
+        <h3>Community Impact</h3>
+        <p>We recognize the societal importance of public sector work and pursue every contract with a deep sense of civic purpose.</p>
+      </div>
+      <div class="value-card reveal d6">
+        <h3>Client Focus</h3>
+        <p>Agency success is our success. We align all our priorities, resources, and capabilities directly to your mission objectives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     CONTACT
+════════════════════════════ -->
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="contact-inner">
+
+    <div class="reveal contact-text">
+      <div class="section-tag light">Get In Touch</div>
+      <h2 id="contact-heading">Ready to Partner<br>With Kolmist Group?</h2>
+      <p>
+        Whether you're a contracting officer exploring qualified vendors or an agency seeking
+        specialized support, we're ready to deliver. Reach out and let's start the conversation.
+      </p>
+      <ul class="contact-details">
+        <li class="contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <a href="mailto:hello@kolmistgroup.com">hello@kolmistgroup.com</a>
+        </li>
+        <li class="contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <a href="tel:+19729928317">972-992-8317</a>
+        </li>
+        <li class="contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          United States
+        </li>
+      </ul>
+    </div>
+
+    <div class="reveal d2">
+      <form class="contact-form" action="#" method="POST" aria-label="Contact form">
+        <div class="form-row">
+          <div class="form-grp">
+            <label class="form-lbl" for="fname">First Name</label>
+            <input class="form-input" type="text" id="fname" name="fname"
+                   placeholder="Jane" required>
+          </div>
+          <div class="form-grp">
+            <label class="form-lbl" for="lname">Last Name</label>
+            <input class="form-input" type="text" id="lname" name="lname"
+                   placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-grp">
+          <label class="form-lbl" for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" name="email"
+                 placeholder="jane.smith@agency.gov" required>
+        </div>
+        <div class="form-grp">
+          <label class="form-lbl" for="agency">Agency / Organization</label>
+          <input class="form-input" type="text" id="agency" name="agency"
+                 placeholder="Department of ...">
+        </div>
+        <div class="form-grp">
+          <label class="form-lbl" for="message">Message</label>
+          <textarea class="form-textarea" id="message" name="message"
+                    placeholder="Tell us about your project or contracting need..."
+                    required></textarea>
+        </div>
+        <button type="submit" class="btn btn-red" style="align-self:flex-start;">
+          Send Message
+          <svg width="16" height="16" fill="none" stroke="currentColor"
+               stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <div class="footer-wordmark">
+        <span class="footer-wordmark-name">Kolmist Group LLC</span>
+        <span class="footer-wordmark-sub">Government Contracting</span>
+      </div>
+      <p>
+        Kolmist Group LLC is a professional government contracting firm committed to delivering
+        compliant, high-quality solutions to public sector clients nationwide.
+      </p>
+      <ul class="reg-list">
+        <li>SAM.gov: <span>Active &amp; Registered</span></li>
+        <li>Business Type: <span>Small Business (SB)</span></li>
+        <li>CAGE Code: <span>On File</span></li>
+        <li>UEI: <span>On File</span></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#why-us">Why Kolmist</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">IT &amp; Technology</a></li>
+        <li><a href="#services">Program Management</a></li>
+        <li><a href="#services">Administrative Support</a></li>
+        <li><a href="#services">Professional Services</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Kolmist Group LLC. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Accessibility Statement</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // ── Sticky nav shadow
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // ── Mobile menu
+  const menuBtn   = document.getElementById('menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ── Scroll reveal (Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

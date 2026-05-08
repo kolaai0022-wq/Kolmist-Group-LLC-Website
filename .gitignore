@@ -1,0 +1,16 @@
+.env
+credentials.json
+token.json
+.tmp/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+package-lock.json
+
+# Dev screenshots
+temporary screenshots/
+
+# Claude internal
+.claude/

@@ -1,0 +1,8 @@
+{
+  "name": "kolmist-website",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "puppeteer": "^24.43.0"
+  }
+}
