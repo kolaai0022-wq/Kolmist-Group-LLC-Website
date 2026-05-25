@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kolmist Group LLC | Government Contracting Solutions</title>
+  <link rel="icon" type="image/png" href="brand_assets/logo-2.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -282,10 +283,10 @@
     /* ── Services ── */
     .services-bg { background:var(--off-white); }
     .services-grid {
-      display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1.75rem;
     }
     .service-card {
-      background:#fff; padding:2rem 1.75rem;
+      background:#fff; padding:2.25rem 2rem;
       border-top:3px solid var(--navy);
       box-shadow:0 2px 12px rgba(0,51,102,0.06);
       transition: transform 0.3s cubic-bezier(0.22,1,0.36,1),
@@ -298,25 +299,31 @@
       border-top-color:var(--crimson);
     }
     .svc-icon {
-      width:48px; height:48px; background:rgba(0,51,102,0.07);
+      width:52px; height:52px; background:rgba(0,51,102,0.07);
       display:flex; align-items:center; justify-content:center;
-      margin-bottom:1.25rem;
+      margin-bottom:1.5rem;
     }
-    .svc-icon svg { width:24px; height:24px; color:var(--navy); }
+    .svc-icon svg { width:26px; height:26px; color:var(--navy); }
     .service-card h3 {
-      font-family:'Montserrat',sans-serif; font-weight:700;
-      font-size:1rem; color:var(--navy); margin-bottom:0.75rem;
+      font-family:'Montserrat',sans-serif; font-weight:800;
+      font-size:1.0625rem; color:var(--navy); margin-bottom:1.25rem;
+      line-height:1.3;
     }
-    .service-card p { font-size:0.9rem; line-height:1.7; color:var(--text-muted); }
-    .naics-pill {
-      display:inline-block; margin-top:1.25rem;
-      font-family:'Montserrat',sans-serif; font-weight:600;
-      font-size:0.675rem; letter-spacing:0.08em; text-transform:uppercase;
-      color:rgba(0,51,102,0.5); background:rgba(0,51,102,0.06);
-      padding:0.25rem 0.6rem;
+    .svc-list {
+      list-style:none; border-top:1px solid #e8f0f8; padding-top:1.25rem;
+    }
+    .svc-list li {
+      display:flex; align-items:flex-start; gap:0.6rem;
+      font-size:0.875rem; line-height:1.6; color:var(--text-muted);
+      padding:0.4rem 0; border-bottom:1px solid #f0f5fb;
+    }
+    .svc-list li:last-child { border-bottom:none; }
+    .svc-bullet {
+      width:6px; height:6px; background:var(--crimson);
+      flex-shrink:0; margin-top:0.45rem;
     }
     @media(max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
-    @media(max-width:480px){ .services-grid{grid-template-columns:1fr;} }
+    @media(max-width:540px){ .services-grid{grid-template-columns:1fr;} }
 
     /* ── Capabilities ── */
     .capabilities-section { background:var(--navy); }
@@ -753,52 +760,56 @@
 
     <div class="services-grid">
 
+      <!-- Group 1: General Contracting & Facilities Support -->
       <div class="service-card reveal d1">
-        <div class="svc-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-            <rect x="2" y="3" width="20" height="14" rx="2" stroke-linecap="round"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4"/>
-          </svg>
-        </div>
-        <h3>IT &amp; Technology Solutions</h3>
-        <p>Custom software development, systems integration, cybersecurity, cloud services, and IT infrastructure support for government agencies.</p>
-        <span class="naics-pill">NAICS 541511 · 541512 · 541519</span>
-      </div>
-
-      <div class="service-card reveal d2">
-        <div class="svc-icon">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-          </svg>
-        </div>
-        <h3>Program &amp; Project Management</h3>
-        <p>End-to-end program management, strategic planning, performance monitoring, and compliance reporting across federal and state initiatives.</p>
-        <span class="naics-pill">NAICS 541611 · 541612</span>
-      </div>
-
-      <div class="service-card reveal d3">
         <div class="svc-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
           </svg>
         </div>
-        <h3>Administrative &amp; Operational Support</h3>
-        <p>Office administration, records management, logistics coordination, and operational support services to enhance government agency efficiency.</p>
-        <span class="naics-pill">NAICS 561110 · 561499</span>
+        <h3>General Contracting &amp; Facilities Support</h3>
+        <ul class="svc-list">
+          <li><span class="svc-bullet"></span>Construction &amp; Renovation Oversight</li>
+          <li><span class="svc-bullet"></span>Facility Maintenance Services</li>
+          <li><span class="svc-bullet"></span>Site Safety &amp; Regulatory Compliance</li>
+          <li><span class="svc-bullet"></span>Modernization &amp; Retrofit Execution</li>
+        </ul>
       </div>
 
-      <div class="service-card reveal d4">
+      <!-- Group 2: Supply & Procurement Services -->
+      <div class="service-card reveal d2">
         <div class="svc-icon">
           <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round"
-              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
         </div>
-        <h3>Professional &amp; Technical Services</h3>
-        <p>Management consulting, training and development, technical writing, research analysis, and specialized advisory services for public programs.</p>
-        <span class="naics-pill">NAICS 541990 · 611430</span>
+        <h3>Supply &amp; Procurement Services</h3>
+        <ul class="svc-list">
+          <li><span class="svc-bullet"></span>Strategic Sourcing</li>
+          <li><span class="svc-bullet"></span>Vendor &amp; Subcontractor Management</li>
+          <li><span class="svc-bullet"></span>Supply Chain Optimization</li>
+          <li><span class="svc-bullet"></span>Contract Administration &amp; Compliance</li>
+        </ul>
+      </div>
+
+      <!-- Group 3: Project & Program Management -->
+      <div class="service-card reveal d3">
+        <div class="svc-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+          </svg>
+        </div>
+        <h3>Project &amp; Program Management</h3>
+        <ul class="svc-list">
+          <li><span class="svc-bullet"></span>Project Planning &amp; Execution</li>
+          <li><span class="svc-bullet"></span>Project Planning &amp; Scheduling</li>
+          <li><span class="svc-bullet"></span>Risk &amp; Resource Management</li>
+          <li><span class="svc-bullet"></span>Quality Control &amp; Performance Monitoring</li>
+          <li><span class="svc-bullet"></span>Stakeholder Engagement</li>
+        </ul>
       </div>
 
     </div>
